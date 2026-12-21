@@ -1,7 +1,7 @@
-I used several generative AI agents and models, including Gemini Helium, to create the Go backend service and frontend and to handle the Vercel deployments. This let me focus on the Docker-specific parts of the exercise.
-
 Running app: https://oma-fe.vercel.app/
 
-I kept the Go backend separate from the frontend in the private GitHub repository jeesus-bock/oma-be. It provides the /reverse/{value} endpoint and is distributed as the jeesusbock/oma-be:latest Docker image. The frontend source is in the separate oma-fe repository.
+The relevant Docker image is jeesusbock/oma-be:latest on Docker Hub. It packages the Go backend service and exposes the /reverse/{value} endpoint. The backend source is in the separate [jeesus-bock/oma-be](https://github.com/jeesus-bock/oma-be) repository.
 
-The Vercel deployment uses two services: the frontend and a backend container that pulls the Docker Hub image. Vercel rewrites /reverse/... requests to the backend service and serves other paths from the frontend. Updating the Docker Hub image does not automatically redeploy the Vercel app, so the frontend project must be redeployed after publishing an updated backend image.
+The frontend is in the separate [jeesus-bock/oma-be](https://github.com/jeesus-bock/oma-fe) repository. Pushing main branch of oma-fe to GitHub triggers the Vercel integration deployment: Vercel builds and serves the frontend, then pulls and serves the oma-be Docker image from Docker Hub under the same domain (no need for CORS-trickery). Vercel rewrites /reverse/... requests to the backend and serves other paths from the frontend.
+
+(To be continued in the 3.2 answer, with some rationalization for the design etc.)
